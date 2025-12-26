@@ -1,0 +1,14 @@
+{
+  "ali": { "urdu": "علی", "gender": "masculine", "quantity": "singular" },
+
+  "minar pakistan": {
+    "urdu": "مینارِ پاکستان",
+    "gender": "masculine",
+    "quantity": "singular"
+  },
+  "minar e pakistan": {
+    "urdu": "مینارِ پاکستان",
+    "gender": "masculine",
+    "quantity": "singular"
+  }
+}

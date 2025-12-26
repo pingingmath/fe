@@ -1,0 +1,436 @@
+{
+  "pronouns": {
+    "subject": {
+      "singular": {
+        "I": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "میں"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تم"
+        },
+        "he": {
+          "gender": "masculine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "وہ"
+        },
+        "she": {
+          "gender": "feminine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "وہ"
+        },
+        "it": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "یہ"
+        }
+      },
+      "plural": {
+        "we": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "ہم"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تم لوگ"
+        },
+        "they": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "وہ"
+        }
+      }
+    },
+    "object": {
+      "singular": {
+        "I": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "مجھے"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تمہیں"
+        },
+        "he": {
+          "gender": "masculine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اسے"
+        },
+        "she": {
+          "gender": "feminine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اسے"
+        },
+        "it": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اسے"
+        }
+      },
+      "plural": {
+        "we": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "ہمیں"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تمہیں"
+        },
+        "they": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "انہیں"
+        }
+      }
+    },
+
+    "genitive_oblique": {
+      "singular": {
+        "I": { "urdu": "میرے" },
+        "you": { "urdu": "تمہارے" },
+        "he": { "urdu": "اس کے" },
+        "she": { "urdu": "اس کے" },
+        "it": { "urdu": "اس کے" },
+        "we": { "urdu": "ہمارے" },
+        "they": { "urdu": "ان کے" }
+      },
+      "plural": {
+        "I": { "urdu": "میرے" },
+        "you": { "urdu": "تمہارے" },
+        "he": { "urdu": "اس کے" },
+        "she": { "urdu": "اس کے" },
+        "it": { "urdu": "اس کے" },
+        "we": { "urdu": "ہمارے" },
+        "they": { "urdu": "ان کے" }
+      }
+    },
+
+    "oblique": {
+      "singular": {
+        "I": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "مجھ"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تم"
+        },
+        "he": {
+          "gender": "masculine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس"
+        },
+        "she": {
+          "gender": "feminine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس"
+        },
+        "it": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس"
+        }
+      },
+      "plural": {
+        "we": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "ہم"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تم"
+        },
+        "they": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "ان"
+        }
+      }
+    },
+
+    "genitive_oblique_masc": {
+      "singular": {
+        "I": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "میرے"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تمہارے"
+        },
+        "he": {
+          "gender": "masculine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس کے"
+        },
+        "she": {
+          "gender": "feminine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس کے"
+        },
+        "it": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس کے"
+        }
+      },
+      "plural": {
+        "we": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "ہمارے"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تمہارے"
+        },
+        "they": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "ان کے"
+        }
+      }
+    },
+
+    "genitive_oblique_fem": {
+      "singular": {
+        "I": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "میری"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تمہاری"
+        },
+        "he": {
+          "gender": "masculine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس کی"
+        },
+        "she": {
+          "gender": "feminine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس کی"
+        },
+        "it": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس کی"
+        }
+      },
+      "plural": {
+        "we": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "ہماری"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تمہاری"
+        },
+        "they": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "ان کی"
+        }
+      }
+    },
+    "possessive": {
+      "singular": {
+        "I": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "میرا"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تمہارا"
+        },
+        "he": {
+          "gender": "masculine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس کا"
+        },
+        "she": {
+          "gender": "feminine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس کا"
+        },
+        "it": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "اس کا"
+        }
+      },
+      "plural": {
+        "we": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "ہمارا"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "تمہارا"
+        },
+        "they": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "ان کا"
+        }
+      }
+    },
+    "reflexive": {
+      "singular": {
+        "I": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "خود"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "خود"
+        },
+        "he": {
+          "gender": "masculine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "خود"
+        },
+        "she": {
+          "gender": "feminine",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "خود"
+        },
+        "it": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "خود"
+        }
+      },
+      "plural": {
+        "we": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "خود"
+        },
+        "you": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "خود"
+        },
+        "they": {
+          "gender": "neutral",
+          "tense": ["present", "past", "future"],
+          "voice": ["active", "passive"],
+          "urdu": "خود"
+        }
+      }
+    }
+  },
+  "demonstrative": {
+    "singular": {
+      "this": {
+        "gender": "neutral",
+        "tense": ["present", "past", "future"],
+        "voice": ["active", "passive"],
+        "urdu": "یہ"
+      },
+      "that": {
+        "gender": "neutral",
+        "tense": ["present", "past", "future"],
+        "voice": ["active", "passive"],
+        "urdu": "وہ"
+      }
+    },
+    "plural": {
+      "these": {
+        "gender": "neutral",
+        "tense": ["present", "past", "future"],
+        "voice": ["active", "passive"],
+        "urdu": "یہ"
+      },
+      "those": {
+        "gender": "neutral",
+        "tense": ["present", "past", "future"],
+        "voice": ["active", "passive"],
+        "urdu": "وہ"
+      }
+    }
+  }
+}

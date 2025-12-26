@@ -1,0 +1,261 @@
+<!-- public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>English → Urdu Verb Translator</title>
+    <style>
+      body {
+        font-family: system-ui, Arial, sans-serif;
+        max-width: 920px;
+        margin: 40px auto;
+        padding: 0 16px;
+      }
+      .card {
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      label {
+        display: block;
+        margin-top: 10px;
+        font-weight: 650;
+      }
+      input,
+      select,
+      button,
+      textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 800;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      pre {
+        background: #f7f7f7;
+        padding: 12px;
+        border-radius: 12px;
+        overflow: auto;
+      }
+      .urdu {
+        font-size: 26px;
+        line-height: 1.4;
+        direction: rtl;
+        text-align: right;
+        white-space: pre-wrap; /* ✅ show paragraph newlines */
+      }
+
+      .muted {
+        color: #666;
+      }
+      .err {
+        color: #b00020;
+        font-weight: 700;
+      }
+      .ok {
+        color: #0a7a27;
+        font-weight: 700;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .pill {
+        background: #eee;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 13px;
+      }
+      .small {
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>English → Urdu (Verb + Tense)</h1>
+    <p class="muted">
+      Detects tense/voice/mood and returns the Urdu verb phrase from
+      <code>verbs.json</code>. Gender is auto-detected (you can override).
+    </p>
+
+    <div class="card">
+      <label>English sentence</label>
+      <textarea
+        id="sentence"
+        rows="3"
+        placeholder="Type a sentence OR a paragraph (multiple sentences). Example: He drove it. He has a car.\nThey have apples."
+      ></textarea>
+
+      <div class="grid">
+        <div>
+          <label>Subject form (optional override)</label>
+          <select id="subjectFormKey">
+            <option value="" selected>(auto)</option>
+            <option value="male_singular">male_singular</option>
+            <option value="female_singular">female_singular</option>
+            <option value="plural">plural</option>
+          </select>
+          <div class="muted small">
+            Auto uses pronouns: he/she/they/we/you etc.
+          </div>
+        </div>
+
+        <div>
+          <label>Object form (optional override)</label>
+          <select id="objectFormKey">
+            <option value="" selected>(auto)</option>
+            <option value="male_object">male_object</option>
+            <option value="female_object">female_object</option>
+            <option value="plural_object">plural_object</option>
+          </select>
+          <div class="muted small">
+            Only used for active past_simple/past_perfect (object agreement).
+          </div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 12px">
+        <button id="btn" style="flex: 1; min-width: 220px">Translate</button>
+        <span class="pill">Ctrl/⌘ + Enter</span>
+        <span class="pill">POST /api/translate</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div><b>Status:</b> <span id="status" class="muted">—</span></div>
+      </div>
+
+      <label>Urdu output</label>
+      <div id="urdu" class="urdu">—</div>
+
+      <div id="error" class="err" style="margin-top: 10px"></div>
+
+      <label>Detected JSON</label>
+      <pre id="detected">—</pre>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      async function translate() {
+        const sentence = $("sentence").value.trim();
+        const subjectFormKey = $("subjectFormKey").value; // may be ""
+        const objectFormKey = $("objectFormKey").value; // may be ""
+
+        $("status").textContent = "Working...";
+        $("status").className = "muted";
+        $("detected").textContent = "—";
+        $("urdu").textContent = "—";
+        $("error").textContent = "";
+
+        if (!sentence) {
+          $("status").textContent = "Error";
+          $("status").className = "err";
+          $("error").textContent = "Please type a sentence.";
+          return;
+        }
+
+        try {
+          const payload = { sentence };
+          // Only send overrides if user selected them
+          if (subjectFormKey) payload.subjectFormKey = subjectFormKey;
+          if (objectFormKey) payload.objectFormKey = objectFormKey;
+
+          const res = await fetch("/api/translate", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+
+          const data = await res.json();
+
+          // Paragraph mode (new backend response)
+          if (data.mode === "paragraph") {
+            const urduText = data.result?.urdu_text || "";
+
+            // Show output even if partially failing
+            $("urdu").textContent = urduText || "—";
+
+            if (data.ok) {
+              $("status").textContent = "OK (paragraph)";
+              $("status").className = "ok";
+              $("error").textContent = "";
+            } else {
+              // count failures if available
+              const sents = Array.isArray(data.result?.sentences)
+                ? data.result.sentences
+                : [];
+              const failed = sents.filter((x) => !x.ok).length;
+
+              $("status").textContent = failed
+                ? `Partial (${failed} failed)`
+                : "Partial";
+              $("status").className = "err";
+              $("error").textContent = failed
+                ? `Some sentences could not be translated (${failed}). Output shows best effort.`
+                : "Some parts could not be translated. Output shows best effort.";
+            }
+
+            $("detected").textContent = JSON.stringify(data, null, 2);
+            return;
+          }
+
+          // Single-sentence mode (old backend response)
+          if (data.ok) {
+            $("status").textContent = "OK";
+            $("status").className = "ok";
+
+            const full =
+              data.result?.urdu_sentence ||
+              [
+                data.result?.translatedSubject || "",
+                data.result?.translatedObject || "",
+                data.result?.urdu_phrase || "",
+              ]
+                .filter(Boolean)
+                .join(" ");
+
+            $("urdu").textContent = full || "—";
+            $("error").textContent = "";
+          } else {
+            $("status").textContent = "Not found";
+            $("status").className = "err";
+            $("error").textContent = data.error || "Unknown error";
+          }
+
+          $("detected").textContent = JSON.stringify(data, null, 2);
+        } catch (e) {
+          $("status").textContent = "Error";
+          $("status").className = "err";
+          $("error").textContent = e.message || String(e);
+        }
+      }
+
+      $("btn").addEventListener("click", translate);
+
+      $("sentence").addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") translate();
+      });
+    </script>
+  </body>
+</html>

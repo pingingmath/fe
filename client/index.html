@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Translate</title>
+    <style>
+      :root {
+        --bg: #f6f6f6;
+        --card: #ffffff;
+        --border: #d9d9d9;
+        --text: #111111;
+        --muted: #666666;
+        --accent: #1a73e8;
+        --accentText: #ffffff;
+        --r: 12px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Arial, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+      .wrap {
+        width: min(860px, 92vw);
+        padding: 16px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        overflow: hidden;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      h1 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      button,
+      textarea {
+        font: inherit;
+        color: var(--text);
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        outline: none;
+      }
+      button {
+        height: 34px;
+        padding: 0 10px;
+        cursor: pointer;
+      }
+      button.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accentText);
+        font-weight: 700;
+      }
+      button:focus,
+      textarea:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.18);
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 12px;
+      }
+      @media (max-width: 820px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .pane {
+        border: 1px solid var(--border);
+        border-radius: var(--r);
+        overflow: hidden;
+        background: #fff;
+        min-height: 260px;
+        display: flex;
+        flex-direction: column;
+      }
+      .paneHead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 10px;
+        border-bottom: 1px solid var(--border);
+        background: #fafafa;
+        gap: 10px;
+      }
+      .label {
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .status {
+        font-size: 12px;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 6px;
+      }
+      .tabBtn {
+        height: 28px;
+        padding: 0 10px;
+        border-radius: 999px;
+        background: #fff;
+      }
+      .tabBtn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accentText);
+        font-weight: 700;
+      }
+
+      textarea {
+        width: 100%;
+        flex: 1;
+        border: 0;
+        border-radius: 0;
+        padding: 10px;
+        resize: vertical;
+        min-height: 200px;
+        line-height: 1.5;
+      }
+      .out {
+        flex: 1;
+        padding: 10px;
+        min-height: 200px;
+        white-space: pre-wrap;
+        line-height: 1.55;
+      }
+      .hidden {
+        display: none;
+      }
+      footer {
+        padding: 8px 12px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card">
+        <header>
+          <h1 id="title">EN → UR</h1>
+          <div class="controls">
+            <button id="swap" type="button" title="Swap direction">Swap</button>
+            <button id="go" class="primary" type="button">Translate</button>
+          </div>
+        </header>
+
+        <main>
+          <section class="pane">
+            <div class="paneHead">
+              <div class="label">Input</div>
+              <div class="status" id="status">Ready</div>
+            </div>
+            <textarea id="text" placeholder="Type English here…">
+Hello, how are you today?</textarea
+            >
+          </section>
+
+          <section class="pane">
+            <div class="paneHead">
+              <div class="label">Output</div>
+              <div class="right">
+                <div class="status" id="status2">—</div>
+                <div class="tabs" role="tablist" aria-label="Output tabs">
+                  <button
+                    id="tabRaw"
+                    class="tabBtn active"
+                    type="button"
+                    role="tab"
+                    aria-selected="true"
+                  >
+                    Raw
+                  </button>
+                  <button
+                    id="tabRefined"
+                    class="tabBtn"
+                    type="button"
+                    role="tab"
+                    aria-selected="false"
+                  >
+                    Refined
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="outRaw" class="out" role="tabpanel"></div>
+            <div id="outRefined" class="out hidden" role="tabpanel"></div>
+          </section>
+        </main>
+
+        <footer>
+          <div>
+            Shortcut: <span class="mono">Ctrl</span> +
+            <span class="mono">Enter</span>
+          </div>
+          <div class="mono" id="apiHint"></div>
+        </footer>
+      </div>
+    </div>
+
+    <script>
+      // ---- APIs ----
+      const API_BASE = "http://localhost:5000"; // LibreTranslate
+      const REFINE_API = " https://7ef0270bca07.ngrok-free.app/translate"; // your refinement service
+      // -------------
+
+      const $ = (id) => document.getElementById(id);
+
+      // Direction is only EN<->UR
+      let direction = "en-ur"; // "en-ur" | "ur-en"
+
+      $("apiHint").textContent = `LT: ${API_BASE}  •  Refine: ${REFINE_API}`;
+
+      function getLangs() {
+        return direction === "en-ur"
+          ? { source: "en", target: "ur" }
+          : { source: "ur", target: "en" };
+      }
+
+      function isRTL(lang) {
+        return ["ur", "ar", "fa", "he"].includes(lang);
+      }
+
+      // Tabs
+      let activeTab = "raw"; // "raw" | "refined"
+      let rawStatus = "—";
+      let refinedStatus = "—";
+
+      function setTab(tab) {
+        activeTab = tab;
+        const isRaw = tab === "raw";
+
+        $("tabRaw").classList.toggle("active", isRaw);
+        $("tabRefined").classList.toggle("active", !isRaw);
+
+        $("tabRaw").setAttribute("aria-selected", String(isRaw));
+        $("tabRefined").setAttribute("aria-selected", String(!isRaw));
+
+        $("outRaw").classList.toggle("hidden", !isRaw);
+        $("outRefined").classList.toggle("hidden", isRaw);
+
+        $("status2").textContent = isRaw ? rawStatus : refinedStatus;
+      }
+
+      function setRawStatus(msg) {
+        rawStatus = msg;
+        if (activeTab === "raw") $("status2").textContent = msg;
+      }
+      function setRefinedStatus(msg) {
+        refinedStatus = msg;
+        if (activeTab === "refined") $("status2").textContent = msg;
+      }
+
+      $("tabRaw").addEventListener("click", () => setTab("raw"));
+      $("tabRefined").addEventListener("click", () => setTab("refined"));
+
+      function applyDirectionUI() {
+        const { source, target } = getLangs();
+        $(
+          "title"
+        ).textContent = `${source.toUpperCase()} → ${target.toUpperCase()}`;
+        $("text").placeholder =
+          source === "ur" ? "یہاں اردو لکھیں…" : "Type English here…";
+        $("text").style.direction = isRTL(source) ? "rtl" : "ltr";
+
+        // Both outputs are in target language
+        $("outRaw").style.direction = isRTL(target) ? "rtl" : "ltr";
+        $("outRefined").style.direction = isRTL(target) ? "rtl" : "ltr";
+      }
+
+      function setInputStatus(msg) {
+        $("status").textContent = msg;
+      }
+
+      function shuffleArray(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function splitWords(text) {
+        return text.trim().match(/\S+/g) ?? [];
+      }
+
+      function joinWords(words) {
+        return words.join(" ").replace(/\s+/g, " ").trim();
+      }
+
+      // --- Your animation (kept) ---
+      function animateRemixBilingual(
+        sourceText,
+        targetText,
+        { durationMs = 3000, remixMs = 55, outEl, onStatus } = {}
+      ) {
+        const srcWords = splitWords(sourceText);
+        const tgtWords = splitWords(targetText);
+
+        const total = Math.max(srcWords.length, tgtWords.length);
+
+        if (total < 2) {
+          outEl.textContent = targetText;
+          onStatus?.("Done");
+          return { stop() {} };
+        }
+
+        const src = Array.from({ length: total }, (_, i) => srcWords[i] ?? "");
+        const tgt = Array.from({ length: total }, (_, i) => tgtWords[i] ?? "");
+
+        const locked = new Array(total).fill(null);
+        let lockCount = 0;
+
+        let rafId = null;
+        let startTs = null;
+        let lastRemixTs = 0;
+
+        outEl.textContent = joinWords(src);
+        onStatus?.("Animating…");
+
+        function render(remixedWords) {
+          const outWords = new Array(total);
+          for (let i = 0; i < total; i++) {
+            outWords[i] =
+              i < lockCount ? locked[i] ?? tgt[i] ?? "" : remixedWords[i];
+          }
+          outEl.textContent = joinWords(outWords);
+        }
+
+        function currentRemixWords() {
+          const remainingEng = src.slice(lockCount).filter(Boolean);
+          const remainingTgt = tgt.slice(lockCount).filter(Boolean);
+
+          const pool = remainingEng.concat(remainingEng, remainingTgt); // bias source early
+          const shuffled = shuffleArray(pool);
+
+          const out = new Array(total).fill("");
+          for (let i = lockCount; i < total; i++) {
+            out[i] =
+              shuffled[i - lockCount] ??
+              remainingEng[i - lockCount] ??
+              remainingTgt[i - lockCount] ??
+              "";
+          }
+          return out;
+        }
+
+        function frame(ts) {
+          if (startTs == null) {
+            startTs = ts;
+            lastRemixTs = ts;
+          }
+
+          const elapsed = ts - startTs;
+          const progress = Math.min(1, elapsed / durationMs);
+
+          const nextLockCount = Math.floor(progress * total);
+          const lockAdvanced = nextLockCount !== lockCount;
+
+          while (lockCount < nextLockCount) {
+            locked[lockCount] = tgt[lockCount] ?? "";
+            lockCount++;
+          }
+
+          const remixDue = ts - lastRemixTs >= remixMs;
+
+          if (lockAdvanced || remixDue) {
+            render(currentRemixWords());
+            if (remixDue) lastRemixTs = ts;
+          }
+
+          if (progress >= 1) {
+            outEl.textContent = targetText;
+            onStatus?.("Done");
+            return;
+          }
+
+          rafId = requestAnimationFrame(frame);
+        }
+
+        rafId = requestAnimationFrame(frame);
+
+        return {
+          stop() {
+            if (rafId) cancelAnimationFrame(rafId);
+          },
+        };
+      }
+      // ------------------------------
+
+      let controllerTranslate = null;
+      let controllerRefine = null;
+      let animation = null;
+
+      async function refineAsync(inputText) {
+        if (!inputText) {
+          $("outRefined").textContent = "";
+          setRefinedStatus("—");
+          return;
+        }
+
+        if (controllerRefine) controllerRefine.abort();
+        controllerRefine = new AbortController();
+
+        setRefinedStatus("Refining…");
+        $("outRefined").textContent = "Refining…";
+
+        try {
+          const res = await fetch(REFINE_API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: inputText }),
+            signal: controllerRefine.signal,
+          });
+
+          if (!res.ok) {
+            const t = await res.text().catch(() => "");
+            throw new Error(
+              `HTTP ${res.status} ${res.statusText}${t ? " — " + t : ""}`
+            );
+          }
+
+          const ct = (res.headers.get("content-type") || "").toLowerCase();
+          let refined = "";
+
+          if (ct.includes("application/json")) {
+            const data = await res.json();
+            refined =
+              data.refinedText ??
+              data.translatedText ??
+              data.text ??
+              data.result ??
+              "";
+            if (!refined) refined = JSON.stringify(data, null, 2);
+          } else {
+            refined = await res.text();
+          }
+
+          $("outRefined").textContent = String(refined).trim();
+          setRefinedStatus("Done");
+        } catch (err) {
+          if (err?.name === "AbortError") return;
+          $("outRefined").textContent = `Could not refine.\n\n${String(err)}`;
+          setRefinedStatus("Error");
+          console.error(err);
+        }
+      }
+
+      async function translateAndAnimate() {
+        const q = $("text").value.trim();
+        const { source, target } = getLangs();
+
+        if (!q) {
+          $("outRaw").textContent = "";
+          $("outRefined").textContent = "";
+          setInputStatus("Ready");
+          setRawStatus("—");
+          setRefinedStatus("—");
+          return;
+        }
+
+        // cancel previous
+        if (animation) animation.stop();
+        animation = null;
+
+        if (controllerTranslate) controllerTranslate.abort();
+        controllerTranslate = new AbortController();
+
+        setInputStatus("Working…");
+        setTab("raw");
+        $("outRaw").textContent = "";
+        $("outRefined").textContent = "";
+        setRawStatus("Translating…");
+        setRefinedStatus("Waiting…");
+
+        try {
+          const res = await fetch(`${API_BASE.replace(/\/+$/, "")}/translate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ q, source, target, format: "text" }),
+            signal: controllerTranslate.signal,
+          });
+
+          if (!res.ok) {
+            const t = await res.text().catch(() => "");
+            throw new Error(
+              `HTTP ${res.status} ${res.statusText}${t ? " — " + t : ""}`
+            );
+          }
+
+          const data = await res.json();
+          const translated = data.translatedText ?? "";
+          if (!translated) throw new Error("No translatedText in response.");
+
+          // Raw (with your animation)
+          animation = animateRemixBilingual(q, translated, {
+            durationMs: 3000,
+            remixMs: 55,
+            outEl: $("outRaw"),
+            onStatus: setRawStatus,
+          });
+
+          // Refined (async, after raw exists)
+          refineAsync(q);
+
+          setInputStatus("Ready");
+        } catch (err) {
+          if (err?.name === "AbortError") return;
+          setInputStatus("Error");
+          $("outRaw").textContent =
+            `Could not translate.\n\n${String(err)}\n\n` +
+            `If this page is opened from a different origin than LibreTranslate, you may need CORS enabled on the API.`;
+          setRawStatus("Error");
+          setRefinedStatus("—");
+          console.error(err);
+        }
+      }
+
+      $("go").addEventListener("click", translateAndAnimate);
+
+      $("swap").addEventListener("click", () => {
+        direction = direction === "en-ur" ? "ur-en" : "en-ur";
+        applyDirectionUI();
+
+        if (animation) animation.stop();
+        animation = null;
+        if (controllerTranslate) controllerTranslate.abort();
+        if (controllerRefine) controllerRefine.abort();
+
+        $("outRaw").textContent = "";
+        $("outRefined").textContent = "";
+        setInputStatus("Ready");
+        setRawStatus("—");
+        setRefinedStatus("—");
+        setTab("raw");
+      });
+
+      $("text").addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          translateAndAnimate();
+        }
+      });
+
+      applyDirectionUI();
+      setTab("raw");
+      translateAndAnimate();
+    </script>
+  </body>
+</html>

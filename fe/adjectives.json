@@ -1,0 +1,35 @@
+{
+  "big": {
+    "type": "adj",
+    "agree": true,
+    "forms": {
+      "male_singular": { "direct": "بڑا", "oblique": "بڑے" },
+      "female_singular": { "direct": "بڑی", "oblique": "بڑی" },
+      "plural": { "direct": "بڑے", "oblique": "بڑے" }
+    }
+  },
+
+  "small": {
+    "type": "adj",
+    "agree": true,
+    "forms": {
+      "male_singular": { "direct": "چھوٹا", "oblique": "چھوٹے" },
+      "female_singular": { "direct": "چھوٹی", "oblique": "چھوٹی" },
+      "plural": { "direct": "چھوٹے", "oblique": "چھوٹے" }
+    }
+  },
+
+  "good": {
+    "type": "adj",
+    "agree": true,
+    "forms": {
+      "male_singular": { "direct": "اچھا", "oblique": "اچھے" },
+      "female_singular": { "direct": "اچھی", "oblique": "اچھی" },
+      "plural": { "direct": "اچھے", "oblique": "اچھے" }
+    }
+  },
+
+  "red": { "type": "adj", "agree": false, "urdu": "لال" },
+  "new": { "type": "adj", "agree": false, "urdu": "نیا" },
+  "happy": { "type": "adj", "agree": false, "urdu": "خوش" }
+}

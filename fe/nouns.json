@@ -1,0 +1,29 @@
+{
+  "apple": {
+    "type": "noun",
+    "gender": "masculine",
+    "animate": false,
+    "forms": {
+      "singular": { "direct": "سیب", "oblique": "سیب" },
+      "plural": { "direct": "سیب", "oblique": "سیب" }
+    }
+  },
+  "orange": {
+    "type": "noun",
+    "gender": "masculine",
+    "animate": false,
+    "forms": {
+      "singular": { "direct": "سنگترہ", "oblique": "سنگترے" },
+      "plural": { "direct": "سنگترے", "oblique": "سنگتروں" }
+    }
+  },
+  "car": {
+    "type": "noun",
+    "gender": "feminine",
+    "animate": false,
+    "forms": {
+      "singular": { "direct": "گاڑی", "oblique": "گاڑی" },
+      "plural": { "direct": "گاڑیاں", "oblique": "گاڑیوں" }
+    }
+  }
+}

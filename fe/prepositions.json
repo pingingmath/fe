@@ -1,0 +1,160 @@
+{
+  "in": {
+    "post": "میں",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "oblique", "template": "{PRON} {POST}" }
+  },
+  "on": {
+    "post": "پر",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "oblique", "template": "{PRON} {POST}" }
+  },
+  "at": {
+    "post": "پر",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "oblique", "template": "{PRON} {POST}" }
+  },
+  "from": {
+    "post": "سے",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "oblique", "template": "{PRON} {POST}" }
+  },
+
+  "to": {
+    "post": "کو",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "object", "template": "{PRON}" }
+  },
+
+  "into": {
+    "post": "میں",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "oblique", "template": "{PRON} {POST}" }
+  },
+  "onto": {
+    "post": "پر",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "oblique", "template": "{PRON} {POST}" }
+  },
+
+  "with": {
+    "post": "کے ساتھ",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} ساتھ" }
+  },
+  "for": {
+    "post": "کے لیے",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} لیے" }
+  },
+  "without": {
+    "post": "کے بغیر",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} بغیر" }
+  },
+
+  "near": {
+    "post": "کے پاس",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} پاس" }
+  },
+  "inside": {
+    "post": "کے اندر",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} اندر" }
+  },
+  "outside": {
+    "post": "کے باہر",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} باہر" }
+  },
+
+  "under": {
+    "post": "کے نیچے",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} نیچے" }
+  },
+  "over": {
+    "post": "کے اوپر",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} اوپر" }
+  },
+  "behind": {
+    "post": "کے پیچھے",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} پیچھے" }
+  },
+
+  "between": {
+    "post": "کے درمیان",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} درمیان" }
+  },
+
+  "in front of": {
+    "post": "کے سامنے",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} سامنے" }
+  },
+  "next to": {
+    "post": "کے پاس",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_masc", "template": "{PRON} پاس" }
+  },
+
+  "because of": {
+    "post": "کی وجہ سے",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_fem", "template": "{PRON} وجہ سے" }
+  },
+
+  "towards": {
+    "post": "کی طرف",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_fem", "template": "{PRON} طرف" }
+  },
+  "toward": {
+    "post": "کی طرف",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "genitive_oblique_fem", "template": "{PRON} طرف" }
+  },
+
+  "out of": {
+    "post": "سے باہر",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": { "role": "oblique", "template": "{PRON} {POST}" }
+  },
+
+  "about": {
+    "post": "کے بارے میں",
+    "np_case": "oblique",
+    "np_template": "{NP} {POST}",
+    "pronoun": {
+      "role": "genitive_oblique_masc",
+      "template": "{PRON} بارے میں"
+    }
+  }
+}

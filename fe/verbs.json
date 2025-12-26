@@ -1,0 +1,537 @@
+{
+  "eat": {
+    "type": "verb",
+    "subtype": "action",
+    "lemma": "eat",
+    "urdu_lemma": "کھانا",
+    "transitivity": {
+      "type": "transitive",
+      "takes_object": true,
+      "ditransitive": false
+    },
+
+    "en": {
+      "forms": {
+        "base": ["eat"],
+        "present_3sg": ["eats"],
+        "past": ["ate"],
+        "past_participle": ["eaten"],
+        "gerund": ["eating"]
+      }
+    },
+
+    "ergativity": {
+      "applies": true,
+      "tenses": ["past_simple", "past_perfect"],
+      "marker": "نے"
+    },
+    "agreement": {
+      "default": "subject",
+      "past_transitive": {
+        "agrees_with": "object",
+        "blocked_by_object_marker": "کو"
+      }
+    },
+    "word_order": {
+      "default": ["subject", "object", "verb"],
+      "with_ergative": ["subject+نے", "object", "verb"]
+    },
+    "voice": {
+      "active": {
+        "present_simple": {
+          "male_singular": "کھاتا ہے",
+          "female_singular": "کھاتی ہے",
+          "plural": "کھاتے ہیں"
+        },
+        "present_continuous": {
+          "male_singular": "کھا رہا ہے",
+          "female_singular": "کھا رہی ہے",
+          "plural": "کھا رہے ہیں"
+        },
+        "present_perfect": {
+          "male_singular": "کھا چکا ہے",
+          "female_singular": "کھا چکی ہے",
+          "plural": "کھا چکے ہیں"
+        },
+        "present_perfect_continuous": {
+          "male_singular": "کھا رہا ہے",
+          "female_singular": "کھا رہی ہے",
+          "plural": "کھا رہے ہیں"
+        },
+
+        "past_simple": {
+          "male_object": "کھایا",
+          "female_object": "کھائی",
+          "plural_object": "کھائے"
+        },
+        "past_continuous": {
+          "male_singular": "کھا رہا تھا",
+          "female_singular": "کھا رہی تھی",
+          "plural": "کھا رہے تھے"
+        },
+        "past_perfect": {
+          "male_object": "کھا چکا تھا",
+          "female_object": "کھا چکی تھی",
+          "plural_object": "کھا چکے تھے"
+        },
+        "past_perfect_continuous": {
+          "male_singular": "کھا رہا تھا",
+          "female_singular": "کھا رہی تھی",
+          "plural": "کھا رہے تھے"
+        },
+        "future_simple": {
+          "male_singular": "کھائے گا",
+          "female_singular": "کھائے گی",
+          "plural": "کھائیں گے"
+        },
+        "future_continuous": {
+          "male_singular": "کھا رہا ہوگا",
+          "female_singular": "کھا رہی ہوگی",
+          "plural": "کھا رہے ہوں گے"
+        },
+        "future_perfect": {
+          "male_singular": "کھا چکا ہوگا",
+          "female_singular": "کھا چکی ہوگی",
+          "plural": "کھا چکے ہوں گے"
+        },
+        "future_perfect_continuous": {
+          "male_singular": "کھا رہا ہوگا",
+          "female_singular": "کھا رہی ہوگی",
+          "plural": "کھا رہے ہوں گے"
+        }
+      },
+      "passive": {
+        "present_simple": {
+          "male_singular": "کھایا جاتا ہے",
+          "female_singular": "کھائی جاتی ہے",
+          "plural": "کھائے جاتے ہیں"
+        },
+        "present_continuous": {
+          "male_singular": "کھایا جا رہا ہے",
+          "female_singular": "کھائی جا رہی ہے",
+          "plural": "کھائے جا رہے ہیں"
+        },
+        "present_perfect": {
+          "male_singular": "کھایا گیا ہے",
+          "female_singular": "کھائی گئی ہے",
+          "plural": "کھائے گئے ہیں"
+        },
+        "present_perfect_continuous": {
+          "male_singular": "کھایا جاتا رہا ہے",
+          "female_singular": "کھائی جاتی رہی ہے",
+          "plural": "کھائے جاتے رہے ہیں"
+        },
+        "past_simple": {
+          "male_singular": "کھایا گیا",
+          "female_singular": "کھائی گئی",
+          "plural": "کھائے گئے"
+        },
+        "past_continuous": {
+          "male_singular": "کھایا جا رہا تھا",
+          "female_singular": "کھائی جا رہی تھی",
+          "plural": "کھائے جا رہے تھے"
+        },
+        "past_perfect": {
+          "male_singular": "کھایا گیا تھا",
+          "female_singular": "کھائی گئی تھی",
+          "plural": "کھائے گئے تھے"
+        },
+        "past_perfect_continuous": {
+          "male_singular": "کھایا جاتا رہا تھا",
+          "female_singular": "کھائی جاتی رہی تھی",
+          "plural": "کھائے جاتے رہے تھے"
+        },
+        "future_simple": {
+          "male_singular": "کھایا جائے گا",
+          "female_singular": "کھائی جائے گی",
+          "plural": "کھائے جائیں گے"
+        },
+        "future_continuous": {
+          "male_singular": "کھایا جا رہا ہوگا",
+          "female_singular": "کھائی جا رہی ہوگی",
+          "plural": "کھائے جا رہے ہوں گے"
+        },
+        "future_perfect": {
+          "male_singular": "کھایا گیا ہوگا",
+          "female_singular": "کھائی گئی ہوگی",
+          "plural": "کھائے گئے ہوں گے"
+        },
+        "future_perfect_continuous": {
+          "male_singular": "کھایا جاتا رہا ہوگا",
+          "female_singular": "کھائی جاتی رہی ہوگی",
+          "plural": "کھائے جاتے رہے ہوں گے"
+        }
+      }
+    }
+  },
+  "drive": {
+    "type": "verb",
+    "subtype": "action",
+    "lemma": "drive",
+    "urdu_lemma": "چلانا",
+    "en": {
+      "forms": {
+        "base": ["drive"],
+        "present_3sg": ["drives"],
+        "past": ["drove"],
+        "past_participle": ["driven"],
+        "gerund": ["driving"]
+      }
+    },
+    "transitivity": {
+      "type": "transitive",
+      "takes_object": true,
+      "ditransitive": false
+    },
+    "ergativity": {
+      "applies": true,
+      "tenses": ["past_simple", "past_perfect"],
+      "marker": "نے"
+    },
+    "agreement": {
+      "default": "subject",
+      "past_transitive": {
+        "agrees_with": "object",
+        "blocked_by_object_marker": "کو"
+      }
+    },
+    "word_order": {
+      "default": ["subject", "object", "verb"],
+      "with_ergative": ["subject+نے", "object", "verb"]
+    },
+    "voice": {
+      "active": {
+        "present_simple": {
+          "male_singular": "چلاتا ہے",
+          "female_singular": "چلاتی ہے",
+          "plural": "چلاتے ہیں"
+        },
+        "present_continuous": {
+          "male_singular": "چلا رہا ہے",
+          "female_singular": "چلا رہی ہے",
+          "plural": "چلا رہے ہیں"
+        },
+        "present_perfect": {
+          "male_singular": "چلا چکا ہے",
+          "female_singular": "چلا چکی ہے",
+          "plural": "چلا چکے ہیں"
+        },
+        "present_perfect_continuous": {
+          "male_singular": "چلا رہا ہے",
+          "female_singular": "چلا رہی ہے",
+          "plural": "چلا رہے ہیں"
+        },
+
+        "past_simple": {
+          "male_object": "چلایا",
+          "female_object": "چلائی",
+          "plural_object": "چلائے"
+        },
+        "past_continuous": {
+          "male_singular": "چلا رہا تھا",
+          "female_singular": "چلا رہی تھی",
+          "plural": "چلا رہے تھے"
+        },
+        "past_perfect": {
+          "male_object": "چلا چکا تھا",
+          "female_object": "چلا چکی تھی",
+          "plural_object": "چلا چکے تھے"
+        },
+        "past_perfect_continuous": {
+          "male_singular": "چلا رہا تھا",
+          "female_singular": "چلا رہی تھی",
+          "plural": "چلا رہے تھے"
+        },
+
+        "future_simple": {
+          "male_singular": "چلائے گا",
+          "female_singular": "چلائے گی",
+          "plural": "چلائیں گے"
+        },
+        "future_continuous": {
+          "male_singular": "چلا رہا ہوگا",
+          "female_singular": "چلا رہی ہوگی",
+          "plural": "چلا رہے ہوں گے"
+        },
+        "future_perfect": {
+          "male_singular": "چلا چکا ہوگا",
+          "female_singular": "چلا چکی ہوگی",
+          "plural": "چلا چکے ہوں گے"
+        },
+        "future_perfect_continuous": {
+          "male_singular": "چلا رہا ہوگا",
+          "female_singular": "چلا رہی ہوگی",
+          "plural": "چلا رہے ہوں گے"
+        }
+      },
+
+      "passive": {
+        "present_simple": {
+          "male_singular": "چلایا جاتا ہے",
+          "female_singular": "چلائی جاتی ہے",
+          "plural": "چلائے جاتے ہیں"
+        },
+        "present_continuous": {
+          "male_singular": "چلایا جا رہا ہے",
+          "female_singular": "چلائی جا رہی ہے",
+          "plural": "چلائے جا رہے ہیں"
+        },
+        "present_perfect": {
+          "male_singular": "چلایا گیا ہے",
+          "female_singular": "چلائی گئی ہے",
+          "plural": "چلائے گئے ہیں"
+        },
+        "present_perfect_continuous": {
+          "male_singular": "چلایا جاتا رہا ہے",
+          "female_singular": "چلائی جاتی رہی ہے",
+          "plural": "چلائے جاتے رہے ہیں"
+        },
+
+        "past_simple": {
+          "male_singular": "چلایا گیا",
+          "female_singular": "چلائی گئی",
+          "plural": "چلائے گئے"
+        },
+        "past_continuous": {
+          "male_singular": "چلایا جا رہا تھا",
+          "female_singular": "چلائی جا رہی تھی",
+          "plural": "چلائے جا رہے تھے"
+        },
+        "past_perfect": {
+          "male_singular": "چلایا گیا تھا",
+          "female_singular": "چلائی گئی تھی",
+          "plural": "چلائے گئے تھے"
+        },
+        "past_perfect_continuous": {
+          "male_singular": "چلایا جاتا رہا تھا",
+          "female_singular": "چلائی جاتی رہی تھی",
+          "plural": "چلائے جاتے رہے تھے"
+        },
+
+        "future_simple": {
+          "male_singular": "چلایا جائے گا",
+          "female_singular": "چلائی جائے گی",
+          "plural": "چلائے جائیں گے"
+        },
+        "future_continuous": {
+          "male_singular": "چلایا جا رہا ہوگا",
+          "female_singular": "چلائی جا رہی ہوگی",
+          "plural": "چلائے جا رہے ہوں گے"
+        },
+        "future_perfect": {
+          "male_singular": "چلایا گیا ہوگا",
+          "female_singular": "چلائی گئی ہوگی",
+          "plural": "چلائے گئے ہوں گے"
+        },
+        "future_perfect_continuous": {
+          "male_singular": "چلایا جاتا رہا ہوگا",
+          "female_singular": "چلائی جاتی رہی ہوگی",
+          "plural": "چلائے جاتے رہے ہوں گے"
+        }
+      }
+    }
+  },
+  "have": {
+    "type": "verb",
+    "subtype": "possession",
+    "lemma": "have",
+    "urdu_lemma": "پاس ہونا",
+
+    "en": {
+      "base": "have",
+      "third_person": "has",
+      "past": "had",
+      "past_participle": "had",
+      "gerund": "having",
+      "is_aux_candidate": true,
+      "uses": [
+        { "when_next_form": "past_participle", "treat_as": "aux" },
+        { "default": true, "treat_as": "main" }
+      ]
+    },
+
+    "possession": {
+      "pronoun_role": "genitive_oblique",
+      "pronoun_template": "{PRON} پاس",
+      "np_template": "{NP} کے پاس",
+
+      "copula": {
+        "present": { "singular": "ہے", "plural": "ہیں" },
+        "past": {
+          "masc_singular": "تھا",
+          "fem_singular": "تھی",
+          "plural": "تھے"
+        },
+        "future": {
+          "masc_singular": "ہو گا",
+          "fem_singular": "ہو گی",
+          "masc_plural": "ہوں گے",
+          "fem_plural": "ہوں گی"
+        }
+      }
+    }
+  },
+
+  "go": {
+    "type": "verb",
+    "subtype": "motion",
+    "lemma": "go",
+    "urdu_lemma": "جانا",
+    "en": {
+      "forms": {
+        "base": ["go"],
+        "present_3sg": ["goes"],
+        "past": ["went"],
+        "past_participle": ["gone"],
+        "gerund": ["going"]
+      }
+    },
+    "transitivity": {
+      "type": "intransitive",
+      "takes_object": false,
+      "ditransitive": false
+    },
+    "ergativity": {
+      "applies": false,
+      "tenses": [],
+      "marker": ""
+    },
+    "agreement": {
+      "default": "subject"
+    },
+    "word_order": {
+      "default": ["subject", "verb"],
+      "with_ergative": ["subject", "verb"]
+    },
+    "voice": {
+      "active": {
+        "present_simple": {
+          "male_singular": "جاتا ہے",
+          "female_singular": "جاتی ہے",
+          "plural": "جاتے ہیں"
+        },
+        "present_continuous": {
+          "male_singular": "جا رہا ہے",
+          "female_singular": "جا رہی ہے",
+          "plural": "جا رہے ہیں"
+        },
+        "present_perfect": {
+          "male_singular": "جا چکا ہے",
+          "female_singular": "جا چکی ہے",
+          "plural": "جا چکے ہیں"
+        },
+        "present_perfect_continuous": {
+          "male_singular": "جا رہا ہے",
+          "female_singular": "جا رہی ہے",
+          "plural": "جا رہے ہیں"
+        },
+
+        "past_simple": {
+          "male_singular": "گیا",
+          "female_singular": "گئی",
+          "plural": "گئے"
+        },
+        "past_continuous": {
+          "male_singular": "جا رہا تھا",
+          "female_singular": "جا رہی تھی",
+          "plural": "جا رہے تھے"
+        },
+        "past_perfect": {
+          "male_singular": "جا چکا تھا",
+          "female_singular": "جا چکی تھی",
+          "plural": "جا چکے تھے"
+        },
+        "past_perfect_continuous": {
+          "male_singular": "جا رہا تھا",
+          "female_singular": "جا رہی تھی",
+          "plural": "جا رہے تھے"
+        },
+
+        "future_simple": {
+          "male_singular": "جائے گا",
+          "female_singular": "جائے گی",
+          "plural": "جائیں گے"
+        },
+        "future_continuous": {
+          "male_singular": "جا رہا ہوگا",
+          "female_singular": "جا رہی ہوگی",
+          "plural": "جا رہے ہوں گے"
+        },
+        "future_perfect": {
+          "male_singular": "جا چکا ہوگا",
+          "female_singular": "جا چکی ہوگی",
+          "plural": "جا چکے ہوں گے"
+        },
+        "future_perfect_continuous": {
+          "male_singular": "جا رہا ہوگا",
+          "female_singular": "جا رہی ہوگی",
+          "plural": "جا رہے ہوں گے"
+        }
+      },
+      "passive": {
+        "present_simple": {
+          "male_singular": "جایا جاتا ہے",
+          "female_singular": "جایا جاتی ہے",
+          "plural": "جائے جاتے ہیں"
+        },
+        "present_continuous": {
+          "male_singular": "جایا جا رہا ہے",
+          "female_singular": "جایا جا رہی ہے",
+          "plural": "جائے جا رہے ہیں"
+        },
+        "present_perfect": {
+          "male_singular": "جایا گیا ہے",
+          "female_singular": "جایا گئی ہے",
+          "plural": "جائے گئے ہیں"
+        },
+        "present_perfect_continuous": {
+          "male_singular": "جایا جاتا رہا ہے",
+          "female_singular": "جایا جاتی رہی ہے",
+          "plural": "جائے جاتے رہے ہیں"
+        },
+
+        "past_simple": {
+          "male_singular": "جایا گیا",
+          "female_singular": "جایا گئی",
+          "plural": "جائے گئے"
+        },
+        "past_continuous": {
+          "male_singular": "جایا جا رہا تھا",
+          "female_singular": "جایا جا رہی تھی",
+          "plural": "جائے جا رہے تھے"
+        },
+        "past_perfect": {
+          "male_singular": "جایا گیا تھا",
+          "female_singular": "جایا گئی تھی",
+          "plural": "جائے گئے تھے"
+        },
+        "past_perfect_continuous": {
+          "male_singular": "جایا جاتا رہا تھا",
+          "female_singular": "جایا جاتی رہی تھی",
+          "plural": "جائے جاتے رہے تھے"
+        },
+
+        "future_simple": {
+          "male_singular": "جایا جائے گا",
+          "female_singular": "جایا جائے گی",
+          "plural": "جائے جائیں گے"
+        },
+        "future_continuous": {
+          "male_singular": "جایا جا رہا ہوگا",
+          "female_singular": "جایا جا رہی ہوگی",
+          "plural": "جائے جا رہے ہوں گے"
+        },
+        "future_perfect": {
+          "male_singular": "جایا گیا ہوگا",
+          "female_singular": "جایا گئی ہوگی",
+          "plural": "جائے گئے ہوں گے"
+        },
+        "future_perfect_continuous": {
+          "male_singular": "جایا جاتا رہا ہوگا",
+          "female_singular": "جایا جاتی رہی ہوگی",
+          "plural": "جائے جاتے رہے ہوں گے"
+        }
+      }
+    }
+  }
+}
